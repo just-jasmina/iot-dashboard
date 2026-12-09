@@ -47,10 +47,12 @@ PAGE = """
             margin: 10px;
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <h1>Arduino IoT Dashboard</h1>
     <span id="status"></span>
+    <canvas id="chart" height="100"></canvas>
     <div id="sensors"></div>
     <script>
         const NAMES = ["thermo", "distance", "knob", "movement", "buttons"];
@@ -83,6 +85,7 @@ PAGE = """
                         }
                         box.appendChild(card);
                     }
+                    addPoint(data.sensors.thermo);
                 })
                 .catch(() => {
                     document.getElementById("status").textContent =
