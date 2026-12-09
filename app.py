@@ -93,6 +93,24 @@ PAGE = """
                 });
         }
 
+        const chart = window.Chart ? new Chart(document.getElementById("chart"), {
+          type: "line",
+          data: {labels: [], datasets: [{label: "Temperature (C)", data: []}]}
+        }) : null;
+        let lastUpdated = null;
+
+        function addPoint(thermo) {
+          if (!chart || !thermo || thermo.updated === lastUpdated) return;
+          lastUpdated = thermo.updated;
+          chart.data.labels.push(new Date().toLocaleTimeString());
+          chart.data.datasets[0].data.push(thermo.values.temperature);
+          if (chart.data.labels.length > 60) {
+            chart.data.labels.shift();
+            chart.data.datasets[0].data.shift();
+          }
+          chart.update();
+        }
+
         refresh();
         setInterval(refresh, 1000);
     </script>
