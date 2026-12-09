@@ -1,0 +1,8 @@
+.git
+.aider*
+__pycache__/
+*.pyc
+.env
+.DS_Store
+knowledge.json
+rag_context.md
