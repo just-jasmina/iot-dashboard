@@ -105,3 +105,12 @@ def test_on_message_ignores_unsupported_topic(store):
     dashboard.on_message(None, None, FakeMessage("arduino/unknown", KNOB))
 
     assert store.snapshot()["sensors"] == {}
+
+
+def test_dashboard_has_live_temperature_chart(client):
+    page = client.get("/").get_data(as_text=True)
+
+    assert '<canvas id="chart"' in page
+    assert "window.Chart ? new Chart(" in page
+    assert "function addPoint(thermo)" in page
+    assert "addPoint(data.sensors.thermo)" in page
